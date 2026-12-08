@@ -3,22 +3,28 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Réinitialiser le mot de passe — Hôtel de la Paix</title>
 <style>
-:root{--bg:#0a1a32;--card:#0f2340;--line:#1e3a60;--accent:#1a8f33;--accent2:#4cc152;--txt:#eaf1fb;--mut:#9fb3d1}
+:root{--bg:#0a1a32;--card:#0f2340;--line:#1e3a60;--accent:#1a8f33;--accent2:#4cc152;--txt:#eaf1fb;--mut:#9fb3d1;--err:#ff7a70}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:1.2rem}
-.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.4rem;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem 1.4rem;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 h1{font-size:1.25rem;margin:.2rem 0 .3rem}
-p.sub{color:var(--mut);margin:0 0 1.2rem;font-size:.92rem;line-height:1.45}
+p.sub{color:var(--mut);margin:0 0 1rem;font-size:.92rem;line-height:1.45}
 label{display:block;font-size:.82rem;color:var(--mut);margin:.9rem 0 .35rem;text-transform:uppercase;letter-spacing:.04em}
-input{width:100%;padding:.75rem .85rem;border-radius:10px;border:1px solid var(--line);background:#0b1d38;color:var(--txt);font-size:1rem}
+.pw{position:relative}
+input{width:100%;padding:.75rem 2.8rem .75rem .85rem;border-radius:10px;border:1px solid var(--line);background:#0b1d38;color:var(--txt);font-size:1rem}
 input:focus{outline:2px solid var(--accent2);border-color:var(--accent2)}
+.eye{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mut);cursor:pointer;font-size:.8rem;padding:.3rem .5rem;width:auto;margin:0}
 button{width:100%;margin-top:1.2rem;padding:.85rem;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
 button:hover{background:var(--accent2)}
-button:disabled{opacity:.6;cursor:default}
+button:disabled{opacity:.45;cursor:not-allowed}
+.checks{list-style:none;padding:0;margin:.85rem 0 0;font-size:.86rem}
+.checks li{display:flex;align-items:center;gap:.55rem;color:var(--mut);margin:.35rem 0;transition:color .15s}
+.checks li .ic{width:1.15rem;height:1.15rem;border-radius:50%;border:1.6px solid var(--mut);display:inline-grid;place-items:center;font-size:.72rem;flex:0 0 auto;transition:all .15s}
+.checks li.ok{color:var(--accent2)}
+.checks li.ok .ic{border-color:var(--accent2);background:var(--accent2);color:#06220c}
 .msg{margin-top:1rem;padding:.7rem .8rem;border-radius:10px;font-size:.9rem;display:none}
-.ok{background:rgba(26,143,51,.18);border:1px solid var(--accent);display:block}
-.err{background:rgba(179,38,30,.18);border:1px solid #b3261e;display:block}
-.hint{color:var(--mut);font-size:.8rem;margin-top:.5rem}
+.ok-box{background:rgba(26,143,51,.18);border:1px solid var(--accent);display:block}
+.err-box{background:rgba(179,38,30,.2);border:1px solid #b3261e;display:block}
 .brand{font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);font-size:.8rem;margin-bottom:.8rem}
 </style></head>
 <body>
@@ -28,11 +34,18 @@ button:disabled{opacity:.6;cursor:default}
   <p class="sub" id="intro">Choisissez un nouveau mot de passe fort et unique pour votre compte direction.</p>
   <form id="f" autocomplete="off" hidden>
     <label for="p1">Nouveau mot de passe</label>
-    <input id="p1" type="password" autocomplete="new-password" minlength="8" required>
+    <div class="pw"><input id="p1" type="password" autocomplete="new-password" required><button type="button" class="eye" id="e1">Afficher</button></div>
+    <ul class="checks" id="checks">
+      <li data-k="len"><span class="ic">✓</span>Au moins 10 caractères</li>
+      <li data-k="maj"><span class="ic">✓</span>Une lettre majuscule</li>
+      <li data-k="min"><span class="ic">✓</span>Une lettre minuscule</li>
+      <li data-k="num"><span class="ic">✓</span>Un chiffre</li>
+      <li data-k="sym"><span class="ic">✓</span>Un symbole (!&nbsp;?&nbsp;@&nbsp;#&nbsp;…)</li>
+    </ul>
     <label for="p2">Confirmer le mot de passe</label>
-    <input id="p2" type="password" autocomplete="new-password" minlength="8" required>
-    <p class="hint">Au moins 10 caractères, mélange de lettres, chiffres et symboles. Évitez un mot de passe déjà utilisé ailleurs.</p>
-    <button id="b" type="submit">Enregistrer le nouveau mot de passe</button>
+    <div class="pw"><input id="p2" type="password" autocomplete="new-password" required><button type="button" class="eye" id="e2">Afficher</button></div>
+    <ul class="checks"><li data-k="match"><span class="ic">✓</span>Les deux mots de passe sont identiques</li></ul>
+    <button id="b" type="submit" disabled>Enregistrer le nouveau mot de passe</button>
   </form>
   <div id="m" class="msg"></div>
 </div>
@@ -40,7 +53,25 @@ button:disabled{opacity:.6;cursor:default}
 (function(){
   var URL='https://eetuxvpykvedlsujxxvd.supabase.co', KEY='sb_publishable_g5yhqAHpirBpQmeBWjw5PQ_qwC762me';
   var f=document.getElementById('f'),m=document.getElementById('m'),intro=document.getElementById('intro');
-  function show(t,ok){m.className='msg '+(ok?'ok':'err');m.textContent=t;}
+  var p1=document.getElementById('p1'),p2=document.getElementById('p2'),b=document.getElementById('b');
+  function show(t,ok){m.className='msg '+(ok?'ok-box':'err-box');m.textContent=t;}
+  function setEye(inp,btn){btn.addEventListener('click',function(){var s=inp.type==='password';inp.type=s?'text':'password';btn.textContent=s?'Masquer':'Afficher';});}
+  setEye(p1,document.getElementById('e1'));setEye(p2,document.getElementById('e2'));
+  function mark(k,ok){var li=document.querySelector('[data-k="'+k+'"]');if(li)li.classList.toggle('ok',ok);return ok;}
+  function check(){
+    var v=p1.value;
+    var r=[];
+    r.push(mark('len',v.length>=10));
+    r.push(mark('maj',/[A-Z]/.test(v)));
+    r.push(mark('min',/[a-z]/.test(v)));
+    r.push(mark('num',/[0-9]/.test(v)));
+    r.push(mark('sym',/[^A-Za-z0-9]/.test(v)));
+    var match=mark('match', v.length>0 && v===p2.value);
+    var allOk=r.every(Boolean)&&match;
+    b.disabled=!allOk;
+    return allOk;
+  }
+  p1.addEventListener('input',check);p2.addEventListener('input',check);
   // Récupère le jeton de récupération depuis l'URL (#access_token=...&type=recovery)
   var h=location.hash.replace(/^#/,''),q=new URLSearchParams(h);
   var token=q.get('access_token'),type=q.get('type');
@@ -48,16 +79,12 @@ button:disabled{opacity:.6;cursor:default}
     intro.textContent="Ce lien utilise un format non pris en charge par cette page. Contactez l'Atelier KPM.";
   } else if(!token || type!=='recovery'){
     intro.textContent="Lien invalide ou expiré. Refaites « Send password recovery » depuis Supabase, puis rouvrez le lien de l'e-mail.";
-  } else {
-    f.hidden=false;
-  }
+  } else { f.hidden=false; }
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var p1=document.getElementById('p1').value,p2=document.getElementById('p2').value,b=document.getElementById('b');
-    if(p1!==p2){return show('Les deux mots de passe ne correspondent pas.',false);}
-    if(p1.length<8){return show('Le mot de passe doit faire au moins 8 caractères.',false);}
+    if(!check())return;
     b.disabled=true;b.textContent='Enregistrement…';
-    fetch(URL+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({password:p1})})
+    fetch(URL+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({password:p1.value})})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
       .then(function(res){
         b.disabled=false;b.textContent='Enregistrer le nouveau mot de passe';
