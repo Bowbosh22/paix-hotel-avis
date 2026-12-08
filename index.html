@@ -7,6 +7,7 @@
 <title>Votre avis — Hôtel de la Paix</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="app">
@@ -50,6 +51,7 @@
       <div class="hint priv" id="privT"></div>
     </section>
     <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGl4A0YPmJmsXXWW" data-language="fr" data-refresh-expired="auto" style="margin:.6rem 0"></div>
     <button class="send" id="send" type="submit" disabled></button>
     <div class="hint" id="hint"></div>
   </form>

@@ -97,8 +97,12 @@ $('form').addEventListener('submit',function(e){
     $('form').hidden=true;$('pick').hidden=true;$('where').hidden=true;document.querySelector('.hero').hidden=true;$('done').hidden=false;window.scrollTo(0,0);
   };
   if($('website')&&$('website').value){done();return}   /* champ piège anti-robots : on fait semblant, sans enregistrer */
+  var tok=(document.querySelector('[name="cf-turnstile-response"]')||{}).value||'';
+  if(!tok){$('hint').textContent='Validez le contrôle anti-robot pour envoyer.';$('hint').style.color='#b3261e';return}
   $('send').disabled=true;
-  Promise.resolve(Store.add(rec)).then(done,function(){$('send').disabled=false;$('hint').textContent=t().sendErr;$('hint').style.color='#b3261e'});
+  fetch("https://eetuxvpykvedlsujxxvd.supabase.co/functions/v1/submit-form",{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'avis',token:tok,data:{service:rec.service,lieu:rec.lieu,note:rec.note,details:rec.details,comment:rec.comment,prenom:rec.contact&&rec.contact.prenom,nom:rec.contact&&rec.contact.nom,tel:rec.contact&&rec.contact.tel,email:rec.contact&&rec.contact.email,recontact:rec.recontact,marketing:rec.marketing}})})
+   .then(function(r){return r.json().catch(function(){return null})},function(){return null})
+   .then(function(j){if(j&&j.ok){done()}else{$('send').disabled=false;$('hint').textContent=t().sendErr;$('hint').style.color='#b3261e'}});
 });
 $('again').addEventListener('click',function(){
   S.note=0;S.det={};$('hint').style.color='';$('com').value='';['first','last','phone','email'].forEach(function(i){$(i).value=''});$('consent').checked=false;$('mkt').checked=false;
