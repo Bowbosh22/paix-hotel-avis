@@ -60,7 +60,10 @@
     </section>
 
     <section class="card">
-      <h2>Avis récents</h2>
+      <h2>Avis des clients</h2>
+      <div class="rflt"><div class="chips" id="rsvc" role="group" aria-label="Filtrer par catégorie"></div>
+        <select id="rnote" aria-label="Filtrer par note"><option value="">Toutes les notes</option><option value="5">5 étoiles</option><option value="4">4 étoiles</option><option value="3">3 étoiles</option><option value="2">2 étoiles</option><option value="1">1 étoile</option><option value="neg">Négatifs (1 à 2)</option></select></div>
+      <p class="sub" id="rcnt"></p>
       <div id="recent"></div>
       <button type="button" class="more" id="more" hidden>Voir plus d'avis</button>
     </section>

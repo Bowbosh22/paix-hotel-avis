@@ -53,7 +53,7 @@ function seed(){
 }
 
 /* ---- affichage ---- */
-var shown=8,tab='Nouveau',known={};
+var shown=8,tab='Nouveau',known={},rs='';
 function seuil(){return +(Store.cfg().seuil||2)}
 function st(a){return a.statut||'Nouveau'}
 function revHtml(a,mode){
@@ -98,10 +98,17 @@ function render(){bannerR();
     var m=l.reduce(function(s,a){return s+a.note},0)/l.length,c=m>=4?'':(m>=3?'mid':'low');
     return '<div class="sv"><div class="row"><span>'+SVC[k]+'</span><span>'+fmt(m)+' / 5 <small>· '+l.length+' avis</small></span></div><div class="bar"><i class="'+c+'" style="width:'+(m*20)+'%"></i></div></div>';
   }).join('');
-  $('recent').innerHTML=L.slice(0,shown).map(function(a){return revHtml(a,'')}).join('');
-  $('more').hidden=L.length<=shown;
+  var cs={};L.forEach(function(a){cs[a.service]=(cs[a.service]||0)+1});
+  if(rs!==''&&!SVC[rs])rs='';
+  $('rsvc').innerHTML=[['','Tous',L.length]].concat(Object.keys(SVC).map(function(k){return [k,SVC[k],cs[k]||0]})).map(function(x){return '<button type="button" data-k="'+x[0]+'" class="'+(x[0]===rs?'on':'')+'">'+x[1]+' <b>'+x[2]+'</b></button>'}).join('');
+  var nv=$('rnote').value,F=L.filter(function(a){return (!rs||a.service===rs)&&(!nv||(nv==='neg'?a.note<=2:a.note===+nv))});
+  $('rcnt').textContent=F.length+(F.length>1?' avis':' avis')+((rs||nv)?' pour ces filtres':'');
+  $('recent').innerHTML=F.length?F.slice(0,shown).map(function(a){return revHtml(a,'')}).join(''):'<p class="empt">Aucun avis pour ces filtres.</p>';
+  $('more').hidden=F.length<=shown;
 }
 var tt;function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},5000)}
+$('rsvc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;rs=b.dataset.k;shown=8;render()});
+$('rnote').addEventListener('change',function(){shown=8;render()});
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tab=b.dataset.t;render()});
 function dirty(card){var b=card.querySelector('.notesave'),m=card.querySelector('.notemsg');b.disabled=false;m.className='notemsg dirty';m.textContent='Modifications non validées'}
 $('recl').addEventListener('click',function(e){var b=e.target.closest('.chips button');if(!b)return;var card=b.closest('.rv');

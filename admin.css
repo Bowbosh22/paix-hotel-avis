@@ -166,3 +166,10 @@ body{--ink:#e7ecf3;--paper:#0e1319;--grey:#97a4b6;--soft:#28323f;--lb:#8db0ea;--
 .chips button.sel{border-color:#5fb83a;color:#e7ecf3}
 .more,.demo{color:#e7ecf3}
 .notesave:disabled{background:#243040;border-color:#243040;color:#6f7d90}
+
+/* Filtre des avis */
+.rflt{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.2rem 0 .4rem}
+.rflt .chips{margin-top:0}
+.rflt .chips button b{margin-left:.25rem;opacity:.7}
+.rflt select{font:600 .8rem var(--display);border:1.5px solid var(--soft);border-radius:.6rem;padding:.45rem .6rem;background:#fff;color:var(--ink)}
+.rflt select{background:#171e28;color:#e7ecf3}
