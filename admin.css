@@ -135,3 +135,34 @@
 .rs .notif button.act{cursor:pointer}.rs .notif .act:hover{border-color:var(--ink)}
 
 .srch{display:block;width:100%;font:inherit;padding:.8rem 1rem;margin:.9rem 0 .2rem;border:1.5px solid var(--soft);border-radius:.7rem;background:#fff;box-sizing:border-box}.srch:focus{outline:2px solid var(--ink);outline-offset:1px}
+
+/* Client premium (interne) */
+.tag.star{background:#f6ecd0;color:#7a5a00}
+.rs.prem{border-left:4px solid #c9a227}
+.premln{margin:.35rem 0 .1rem;font-size:.9rem;color:#5b4500;background:#fbf5e0;border-radius:10px;padding:.5rem .7rem}
+.premb{font:700 .72rem var(--display);border:1.5px solid #c9a227;background:#fff;color:#7a5a00;border-radius:2rem;padding:.35rem .75rem;cursor:pointer;margin-left:.4rem}
+.premb.add{margin-left:0}
+
+/* ===== Espace interne Hôtel de la Paix : thème sombre (distingue du Léon) ===== */
+body{--ink:#e7ecf3;--paper:#0e1319;--grey:#97a4b6;--soft:#28323f;--lb:#8db0ea;--lg:#5fb83a;--star:#f5b301;--err:#ef6a60;color-scheme:dark;background:#0e1319;color:#e7ecf3}
+.card,.kpi,.cl,.hubc,.lang,.pill,.menu a,.srch,.cfg select,.flt select,.nav2 button,.curp,.rv textarea.note,.rs .notif .act,.cl .acts2 a,.svc button,
+.tabs button,.chips button,.seg button,.seg2 button,textarea,input[type=text],input[type=tel],input[type=email],input[type=password],input[type=search],select{background:#171e28;color:#e7ecf3}
+.cl .hist2{background:#121922}
+.rs .notif{background:#122033;border-color:#243a58}
+.rv.alert{background:#2a1716;border-color:#5a2a27}
+.bar{background:#243040}
+.where,.tag,.tag.rec,.thanks .ok,.svc button:active{background:#1d2b42;color:#8db0ea}
+.tag.neg{background:#3a1c1a;color:#ef8a82}
+.tag.star{background:#3a2f0c;color:#f0c64a}
+.premln{background:#2b2410;color:#f0d98a}
+.premb{background:#171e28;color:#f0c64a}
+.rv .sts svg{fill:#2d3846}.rv .sts svg.on,.st svg.on{fill:var(--star)}
+.st svg{fill:#4a5b75}
+/* éléments pleins : vert Paix au lieu du bleu nuit */
+.kpi.big,.tabs button[aria-selected=true],.chips button.on,.seg button[aria-pressed=true],.seg2 button[aria-pressed=true],.menu a[aria-current=page],
+.lang button[aria-pressed=true],.rs .notif .act.pri,.btnp,.notesave,.send{background:#2f7d1c;border-color:#2f7d1c;color:#fff}
+.kpi.big .lab{color:#cfe8c6}
+.toast{background:#2f7d1c;color:#fff}
+.chips button.sel{border-color:#5fb83a;color:#e7ecf3}
+.more,.demo{color:#e7ecf3}
+.notesave:disabled{background:#243040;border-color:#243040;color:#6f7d90}

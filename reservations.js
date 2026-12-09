@@ -38,11 +38,14 @@ function notify(r){
 }
 function card(r){
   var n=nights(r),ch=CH[r.chambre]||r.chambre,s=st(r);
-  var h='<div class="rv rs'+(s==='Nouvelle'?' alert':'')+'" data-id="'+esc(r.id)+'"><div class="hd"><b>'+esc(r.id)+' · '+esc(r.nom)+'</b><span>'+when(r.date)+'</span></div>'+
+  var pm=window.Prem&&Prem.find(r);
+  var h='<div class="rv rs'+(s==='Nouvelle'?' alert':'')+(pm?' prem':'')+'" data-id="'+esc(r.id)+'"><div class="hd"><b>'+esc(r.id)+' · '+esc(r.nom)+(pm?' <span class="tag star">★ Client premium</span>':'')+'</b><span>'+when(r.date)+'</span></div>'+
+   (pm?'<p class="premln"><b>Client premium : droit au tarif préférentiel.</b>'+(pm.note?' '+esc(pm.note):'')+' <button type="button" class="premb" data-p="'+esc(pm.id)+'">Retirer</button></p>':'')+
    '<p class="rline"><b>'+esc(ch)+'</b> · '+dfr(r.arrivee)+' → '+dfr(r.depart)+' · '+n+(n>1?' nuits':' nuit')+' · '+r.personnes+(r.personnes>1?' personnes':' personne')+'</p>'+
    (r.total?'<p class="who">Total estimé : '+fmt(r.total)+' FCFA</p>':'')+
    '<div class="who">'+esc(r.tel)+(r.email?' · '+esc(r.email):'')+' · confirmation par '+(r.canal==='email'?'e-mail':'WhatsApp')+'</div>'+
    (r.message?'<p class="rmsg">« '+esc(r.message)+' »</p>':'')+
+   (!pm&&window.Prem?'<p class="who"><button type="button" class="premb add">★ Marquer client premium</button></p>':'')+
    '<div class="chips">'+STAT.map(function(x){return '<button type="button" class="s-'+x.slice(0,2)+(x===s?' on':'')+'" data-s="'+x+'">'+x+'</button>'}).join('')+'</div>'+
    '<textarea class="note" placeholder="Note interne (n° de chambre, remarque…)" maxlength="500">'+esc(r.noteInterne||'')+'</textarea>'+
    '<div class="noterow"><button type="button" class="notesave" disabled>Valider</button><span class="notemsg" role="status"></span></div>';
@@ -79,8 +82,14 @@ $('list').addEventListener('click',function(e){
     if(ok){toast('✓ Validé'+(ns?' : '+ns:''));if(ns)tab=ns;render();window.scrollTo({top:0,behavior:'smooth'})}
     else{b.disabled=false;m.className='notemsg err';m.textContent='✕ Échec, réessayez'}});
 });
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('.premb');if(!b)return;var c=b.closest('.rs'),id=c.dataset.id,r=Resa.all().filter(function(x){return x.id===id})[0];if(!r)return;
+  b.disabled=true;
+  var p=b.dataset.p?Prem.remove(b.dataset.p):Prem.add({nom:r.nom,tel:r.tel,email:r.email,note:''});
+  p.then(function(ok){if(ok){toast(b.dataset.p?'Statut premium retiré':'★ Client premium enregistré');render()}else{b.disabled=false;toast('Échec, réessayez (SQL premium exécuté ?)')}});
+});
 $('list').addEventListener('input',function(e){var t=e.target.closest('textarea.note');if(t)dirty(t.closest('.rs'))});
-Resa.ready().then(function(){
+Promise.all([Resa.ready(),window.Prem?Prem.ready():0]).then(function(){
   var q=location.hash.replace('#','');if(STAT.indexOf(q)>-1)tab=q;
   render();
   Resa.watch(function(){
