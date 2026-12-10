@@ -216,4 +216,18 @@ window.Prem={
     return Auth.token().then(function(t){return http('DELETE','/rest/v1/clients_premium?id=eq.'+encodeURIComponent(id),{token:t})}).then(function(){pcache=pcache.filter(function(p){return p.id!==id});return true},function(){return false});
   }
 };
+
+/* Déconnexion automatique après 30 minutes d'inactivité (espace interne, tous onglets). */
+(function(){
+  if(!REMOTE)return;
+  var AKEY=SKEY+'_act',LIM=30*60*1000,lastW=0;
+  function touch(){var n=Date.now();if(n-lastW<15000)return;lastW=n;try{localStorage.setItem(AKEY,String(n))}catch(e){}}
+  ['click','keydown','touchstart','mousemove','scroll'].forEach(function(ev){document.addEventListener(ev,touch,{passive:true})});
+  touch();
+  setInterval(function(){
+    if(!window.Auth||!Auth.isIn())return;
+    var a=0;try{a=parseInt(localStorage.getItem(AKEY)||'0',10)||0}catch(e){}
+    if(a&&Date.now()-a>LIM){Auth.out();location.href='admin.html'}
+  },30000);
+})();
 })();
