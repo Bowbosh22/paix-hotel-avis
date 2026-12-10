@@ -27,6 +27,13 @@
   </section>
 
   <section class="card">
+    <h2>Sauvegarde complète</h2>
+    <p class="sub" style="margin:.2rem 0 .8rem">Un seul fichier ZIP avec tous vos avis, réservations, abonnés et clients premium, lisibles dans Excel. À faire le 1er de chaque mois.</p>
+    <button type="button" class="btnp" id="bk">Télécharger la sauvegarde complète</button>
+    <p class="hint" style="text-align:left" id="bkinfo"></p>
+    <p class="hint" style="text-align:left" id="bkmsg" role="status"></p>
+  </section>
+  <section class="card">
     <h2>Données (Excel / CSV)</h2>
     <label class="f2" for="em">Période</label>
     <select id="ep" class="srch"><option value="all">Toutes les données</option><option value="month">Un mois précis</option></select>
@@ -42,5 +49,6 @@
 <script src="menu.js"></script>
 <script src="clients.js"></script>
 <script src="exports.js"></script>
+<script src="sauvegarde.js"></script>
 </body>
 </html>

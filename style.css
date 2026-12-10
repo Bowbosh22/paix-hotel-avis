@@ -65,3 +65,5 @@ textarea:focus,input:focus{outline:0;border-color:var(--lb)}
 .foot{text-align:center;color:var(--grey);font-size:.8rem;margin-top:2rem}
 
 .hint.priv{font-size:.78rem;margin-top:.5rem;line-height:1.4;text-align:left}
+
+.bk-warn{color:#b3261e;font-weight:600}
