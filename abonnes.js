@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i)};
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var C=window.PAIX_CFG||{},L=[],isDir=Auth.role()==='direction';
 function two(n){return n<10?'0'+n:''+n}
 function dt(iso){var d=new Date(iso);return two(d.getDate())+'/'+two(d.getMonth()+1)+'/'+d.getFullYear()}

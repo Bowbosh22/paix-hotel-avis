@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function line(b){
   var W=340,H=170,L=26,R=10,T=10,B=26,pw=W-L-R,ph=H-T-B,n=b.length;
   function X(i){return L+(n===1?pw/2:i*pw/(n-1))}function Y(v){return T+ph-(v-1)/4*ph}

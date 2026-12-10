@@ -3,7 +3,7 @@
 var $=function(i){return document.getElementById(i)};
 var MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],JOURS=['dim','lun','mar','mer','jeu','ven','sam'];
 function fmt(x){return (Math.round(x*10)/10).toFixed(1).replace('.',',')}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var period='month',ALL=[],anchor=new Date();
 var MOISL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],JOURSL=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 function sod(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}

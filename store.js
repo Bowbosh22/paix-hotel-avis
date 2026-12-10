@@ -38,7 +38,7 @@ window.Auth={
   email:function(){var s=sess();return s&&s.user&&s.user.email||''},
   login:function(email,pw){
     if(!REMOTE){
-      if(String(pw).trim()===DEMO_PW){try{sessionStorage.setItem(AK,'1')}catch(e){}return Promise.resolve({role:'direction'})}
+      if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&String(pw).trim()===DEMO_PW){try{sessionStorage.setItem(AK,'1')}catch(e){}return Promise.resolve({role:'direction'})}
       return Promise.reject(new Error('Mot de passe incorrect.'));
     }
     return http('POST','/auth/v1/token?grant_type=password',{body:{email:String(email).trim(),password:pw}}).then(function(r){
