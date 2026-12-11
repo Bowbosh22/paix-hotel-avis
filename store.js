@@ -56,12 +56,28 @@ window.Auth={
       var n=mk(r.data,s);n.role=s.role;setSess(n);return n.access_token;
     },function(e){if(!e.network){setSess(null)}throw e});
   },
+  changePw:function(cur,np){
+    if(!REMOTE)return Promise.reject(new Error('Indisponible en mode démo.'));
+    var em=Auth.email();
+    return http('POST','/auth/v1/token?grant_type=password',{body:{email:em,password:cur}}).then(function(r){
+      return http('PUT','/auth/v1/user',{token:r.data.access_token,body:{password:np}});
+    },function(e){if(e.status===400||e.status===401||e.status===422)throw new Error('Mot de passe actuel incorrect.');throw e});
+  },
   out:function(){
     if(!REMOTE){try{sessionStorage.removeItem(AK)}catch(e){}return}
     var s=sess();setSess(null);readyP=null;cache=[];rready=null;rcache=[];
     if(s)http('POST','/auth/v1/logout',{token:s.access_token}).catch(function(){});
   }
 };
+
+/* Accès restreint : la réception ne voit que les pages listées ici (à élargir plus tard si la direction le décide). */
+var REC_PAGES=['reservations.html','reinitialiser.html'];
+Auth.canSee=function(p){return Auth.role()!=='reception'||REC_PAGES.indexOf(p)>-1};
+(function(){
+  if(!Auth.isIn()||Auth.role()!=='reception')return;
+  var p=location.pathname.split('/').pop()||'index.html';
+  if(REC_PAGES.indexOf(p)<0)location.replace('reservations.html');
+})();
 
 function fromRow(r){
   var has=r.prenom||r.nom||r.tel||r.email;
