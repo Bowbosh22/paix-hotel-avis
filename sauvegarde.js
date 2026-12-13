@@ -17,7 +17,7 @@ function status(){
   el.className=j>31?'bk-warn':'';
 }
 /* --- CSV générique --- */
-function cell(v){if(v==null)return '';if(typeof v==='object')v=JSON.stringify(v);return '"'+String(v).replace(/"/g,'""')+'"'}
+function cell(v){if(v==null)return '';if(typeof v==='object')v=JSON.stringify(v);v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
 function toCsv(rows){
   if(!rows.length)return '﻿(aucune donnée)\r\n';
   var keys=[];rows.forEach(function(r){Object.keys(r).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
