@@ -2,6 +2,7 @@
 'use strict';
 var $=function(i){return document.getElementById(i)};
 $('out2').addEventListener('click',function(){Auth.out();location.href='admin.html'});
+$('acc2').addEventListener('click',function(){Menu.account()});
 function badge(el,n,txt){el.textContent=txt;el.className='hs'+(n?' alert':'')}
 Promise.all([Store.ready(),Resa.ready()]).then(function(){
   var A=Store.all(),R=Resa.all();

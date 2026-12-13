@@ -43,6 +43,6 @@ if(window.Resa){Resa.ready().then(function(){var n=Resa.all().filter(function(r)
 document.getElementById('acc2').addEventListener('click',account);
 document.getElementById('out2').addEventListener('click',function(){Auth.out();location.href='admin.html'});
 }
-window.Menu={build:build};
+window.Menu={build:build,account:account};
 build();
 })();
