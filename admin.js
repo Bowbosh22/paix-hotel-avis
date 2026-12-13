@@ -140,6 +140,7 @@ function show(){
   if(ok){if(window.Menu)Menu.build();Promise.all([Store.ready(),Resa.ready()]).then(render)}
 }
 if(Auth.remote){$('em').hidden=false;$('seed').hidden=true;$('clr').hidden=true;$('lerr').textContent=''}
+if(/[?&]expire=1/.test(location.search)&&!Auth.isIn()){$('lerr').textContent='Session fermée après 30 minutes d\'inactivité. Reconnectez-vous.'}
 $('lf').addEventListener('submit',function(e){
   e.preventDefault();$('lerr').textContent='';
   var b=$('lf').querySelector('button');b.disabled=true;

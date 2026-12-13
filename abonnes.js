@@ -22,7 +22,7 @@ function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;setTimeout(fun
 $('q').addEventListener('input',draw);
 $('list').addEventListener('click',function(e){var b=e.target.closest('.del');if(!b||!confirm('Supprimer cet abonné ?'))return;
   api('DELETE','abonnes?id=eq.'+encodeURIComponent(b.dataset.id)).then(function(r){if(r.ok){L=L.filter(function(a){return a.id!==b.dataset.id});draw();toast('Abonné supprimé')}else toast('Suppression impossible')})});
-function q(s){return '"'+String(s==null?'':s).replace(/"/g,'""')+'"'}
+function q(s){s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 $('csv').addEventListener('click',function(){
   var rows=['Nom;E-mail;Date d\'inscription'].concat(view().map(function(a){return [q(a.nom),q(a.email),dt(a.created_at)].join(';')}));
   var blob=new Blob(['﻿'+rows.join('\r\n')],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),l=document.createElement('a');

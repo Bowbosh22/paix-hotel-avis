@@ -4,7 +4,7 @@ var $=function(i){return document.getElementById(i)};
 function pad(n){return n<10?'0'+n:''+n}
 var now=new Date(),cur=now.getFullYear()+'-'+pad(now.getMonth()+1);
 $('rm').value=cur;$('rm').max=cur;$('em').value=cur;$('em').max=cur;
-function esc(v){v=v==null?'':String(v);return '"'+v.replace(/"/g,'""')+'"'}
+function esc(v){v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
 function csv(rows){return '﻿'+rows.map(function(r){return r.map(esc).join(';')}).join('\r\n')}
 function save(name,text){
   var u=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');

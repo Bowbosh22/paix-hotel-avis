@@ -38,14 +38,14 @@ window.Auth={
   email:function(){var s=sess();return s&&s.user&&s.user.email||''},
   login:function(email,pw){
     if(!REMOTE){
-      if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&String(pw).trim()===DEMO_PW){try{sessionStorage.setItem(AK,'1')}catch(e){}return Promise.resolve({role:'direction'})}
+      if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&String(pw).trim()===DEMO_PW){try{sessionStorage.setItem(AK,'1')}catch(e){}touch();return Promise.resolve({role:'direction'})}
       return Promise.reject(new Error('Mot de passe incorrect.'));
     }
     return http('POST','/auth/v1/token?grant_type=password',{body:{email:String(email).trim(),password:pw}}).then(function(r){
       var s=mk(r.data);
       return http('GET','/rest/v1/staff?select=role&user_id=eq.'+encodeURIComponent(s.user.id),{token:s.access_token}).then(function(q){
         if(!q.data||!q.data.length)throw new Error("Ce compte n'a pas accès à l'espace direction.");
-        s.role=q.data[0].role;setSess(s);return s;
+        s.role=q.data[0].role;setSess(s);touch();return s;
       });
     },function(e){if(e.status===400||e.status===401||e.status===422)throw new Error('E-mail ou mot de passe incorrect.');throw e});
   },
@@ -69,6 +69,23 @@ window.Auth={
     if(s)http('POST','/auth/v1/logout',{token:s.access_token}).catch(function(){});
   }
 };
+
+/* Déconnexion automatique après 30 min sans activité (partagée entre les onglets). */
+var IDLE=30*60*1000,ACT=SKEY+'_act',lastW=0;
+function lastAct(){try{return +localStorage.getItem(ACT)||0}catch(e){return 0}}
+function touch(){lastW=Date.now();try{localStorage.setItem(ACT,String(lastW))}catch(e){}}
+function idleCheck(){
+  if(!Auth.isIn())return;
+  var l=lastAct();
+  if(!l){touch();return}
+  if(Date.now()-l>IDLE){Auth.out();try{localStorage.removeItem(ACT)}catch(e){}if(!/admin\.html$/.test(location.pathname)||!document.getElementById('login')||document.getElementById('login').hidden)location.replace('admin.html?expire=1');else location.reload()}
+}
+function onAct(){if(Auth.isIn()&&Date.now()-lastW>15000)touch()}
+['mousemove','mousedown','keydown','scroll','touchstart','click'].forEach(function(ev){window.addEventListener(ev,onAct,{passive:true,capture:true})});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)idleCheck()});
+window.addEventListener('focus',idleCheck);
+setInterval(idleCheck,20000);
+idleCheck();
 
 /* Accès restreint : la réception ne voit que les pages listées ici (à élargir plus tard si la direction le décide). */
 var REC_PAGES=['reservations.html','reinitialiser.html'];
